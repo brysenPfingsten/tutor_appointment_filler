@@ -1,0 +1,18 @@
+[package]
+name = "tutor_appointment_filler"
+version = "0.1.0"
+edition = "2024"
+
+# The package name also names the config directory, so only the command is shortened.
+[[bin]]
+name = "tas"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1.0.104"
+clap = { version = "4.6.9", features = ["derive"] }
+lz4_flex = { version = "0.14.2", default-features = false, features = ["std", "safe-decode", "checked-decode", "safe-encode"] }
+ratatui = "0.30.2"
+reqwest = { version = "0.13.5", default-features = false, features = ["blocking", "multipart", "rustls", "gzip", "query"] }
+scraper = "0.29.0"
+serde_json = "1.0.154"
